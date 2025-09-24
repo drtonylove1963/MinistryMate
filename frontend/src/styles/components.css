@@ -1,0 +1,511 @@
+/* Component-specific CSS styles */
+
+/* Loading Spinner */
+.loading-spinner {
+  @apply animate-spin rounded-full border-2 border-gray-300 border-t-primary;
+}
+
+/* Button Styles */
+.btn {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background;
+}
+
+.btn-primary {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90;
+}
+
+.btn-secondary {
+  @apply bg-secondary text-secondary-foreground hover:bg-secondary/80;
+}
+
+.btn-outline {
+  @apply border border-input bg-background hover:bg-accent hover:text-accent-foreground;
+}
+
+.btn-ghost {
+  @apply hover:bg-accent hover:text-accent-foreground;
+}
+
+.btn-link {
+  @apply underline-offset-4 hover:underline text-primary;
+}
+
+/* Card Styles */
+.card {
+  @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+}
+
+.card-header {
+  @apply flex flex-col space-y-1.5 p-6;
+}
+
+.card-title {
+  @apply text-2xl font-semibold leading-none tracking-tight;
+}
+
+.card-description {
+  @apply text-sm text-muted-foreground;
+}
+
+.card-content {
+  @apply p-6 pt-0;
+}
+
+.card-footer {
+  @apply flex items-center p-6 pt-0;
+}
+
+/* Form Styles */
+.form-group {
+  @apply space-y-2;
+}
+
+.form-label {
+  @apply text-sm font-medium text-gray-700;
+}
+
+.form-input {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+}
+
+.form-input-error {
+  @apply border-red-300 focus:ring-red-500 focus:border-red-500;
+}
+
+.form-error {
+  @apply text-sm text-red-600 mt-1;
+}
+
+.form-help {
+  @apply text-sm text-gray-500 mt-1;
+}
+
+/* Table Styles */
+.table-container {
+  @apply w-full overflow-auto;
+}
+
+.table {
+  @apply w-full border-collapse;
+}
+
+.table th {
+  @apply text-left p-3 font-medium text-gray-700 border-b bg-gray-50;
+}
+
+.table td {
+  @apply p-3 border-b;
+}
+
+.table tr:hover {
+  @apply bg-gray-50;
+}
+
+.table tr:last-child td {
+  @apply border-b-0;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm;
+}
+
+.modal-content {
+  @apply relative bg-background rounded-lg shadow-lg max-h-[90vh] overflow-y-auto;
+}
+
+.modal-header {
+  @apply flex items-center justify-between p-6 border-b;
+}
+
+.modal-body {
+  @apply p-6;
+}
+
+.modal-footer {
+  @apply flex items-center justify-end gap-3 p-6 border-t;
+}
+
+/* Dashboard Styles */
+.dashboard-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+.stats-card {
+  @apply hover:shadow-lg transition-shadow;
+}
+
+.stats-card-value {
+  @apply text-2xl font-bold text-gray-900;
+}
+
+.stats-card-title {
+  @apply text-sm font-medium text-gray-600;
+}
+
+.stats-card-change {
+  @apply flex items-center text-sm font-medium;
+}
+
+.stats-card-change.positive {
+  @apply text-green-600;
+}
+
+.stats-card-change.negative {
+  @apply text-red-600;
+}
+
+.stats-card-change.neutral {
+  @apply text-gray-600;
+}
+
+/* Activity Feed Styles */
+.activity-feed {
+  @apply space-y-4;
+}
+
+.activity-item {
+  @apply flex items-start gap-3;
+}
+
+.activity-icon {
+  @apply flex-shrink-0 mt-0.5;
+}
+
+.activity-content {
+  @apply flex-1 min-w-0;
+}
+
+.activity-title {
+  @apply text-sm font-medium text-gray-900;
+}
+
+.activity-description {
+  @apply text-sm text-gray-600 mt-1;
+}
+
+.activity-meta {
+  @apply flex items-center mt-1 text-xs text-gray-500;
+}
+
+/* Member Directory Styles */
+.member-card {
+  @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow;
+}
+
+.member-avatar {
+  @apply w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center;
+}
+
+.member-avatar-text {
+  @apply text-primary font-medium;
+}
+
+.member-info {
+  @apply flex-1;
+}
+
+.member-name {
+  @apply font-medium text-gray-900;
+}
+
+.member-email {
+  @apply text-sm text-gray-500;
+}
+
+.member-status {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.member-status.active {
+  @apply bg-green-100 text-green-800;
+}
+
+.member-status.inactive {
+  @apply bg-gray-100 text-gray-800;
+}
+
+.member-status.visitor {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* Giving Styles */
+.donation-form {
+  @apply space-y-6;
+}
+
+.donation-amount-input {
+  @apply relative;
+}
+
+.donation-amount-input input {
+  @apply w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent text-lg;
+}
+
+.donation-quick-amounts {
+  @apply flex flex-wrap gap-2 mt-3;
+}
+
+.donation-quick-amount {
+  @apply px-3 py-1 rounded-lg text-sm font-medium transition-colors bg-gray-100 text-gray-700 hover:bg-gray-200;
+}
+
+.donation-quick-amount.selected {
+  @apply bg-primary text-primary-foreground;
+}
+
+.campaign-progress {
+  @apply w-full;
+}
+
+.campaign-progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.campaign-progress-fill {
+  @apply bg-primary h-2 rounded-full transition-all;
+}
+
+/* Auth Forms */
+.auth-form {
+  @apply space-y-6;
+}
+
+.auth-input-wrapper {
+  @apply relative;
+}
+
+.auth-input-icon {
+  @apply absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400;
+}
+
+.auth-input {
+  @apply w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+}
+
+.auth-input-with-toggle {
+  @apply w-full pl-10 pr-12 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+}
+
+.auth-toggle-password {
+  @apply absolute right-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400 hover:text-gray-600;
+}
+
+/* Utility Classes */
+.text-truncate {
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-between {
+  @apply flex items-center justify-between;
+}
+
+.space-y-4 > * + * {
+  @apply mt-4;
+}
+
+.space-y-6 > * + * {
+  @apply mt-6;
+}
+
+.gap-2 > * + * {
+  @apply ml-2;
+}
+
+.gap-3 > * + * {
+  @apply ml-3;
+}
+
+.gap-4 > * + * {
+  @apply ml-4;
+}
+
+/* Responsive Helpers */
+@media (max-width: 640px) {
+  .dashboard-grid {
+    @apply grid-cols-1;
+  }
+
+  .modal-overlay {
+    @apply p-2;
+  }
+
+  .modal-content {
+    @apply max-h-[95vh];
+  }
+}
+
+@media (max-width: 768px) {
+  .responsive-grid {
+    @apply grid-cols-1;
+  }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Loading States */
+.skeleton {
+  @apply animate-pulse bg-gray-200 rounded;
+}
+
+.skeleton-text {
+  @apply h-4 bg-gray-200 rounded;
+}
+
+.skeleton-title {
+  @apply h-6 bg-gray-200 rounded w-3/4;
+}
+
+.skeleton-avatar {
+  @apply h-10 w-10 bg-gray-200 rounded-full;
+}
+
+.skeleton-card {
+  @apply h-32 bg-gray-200 rounded-lg;
+}
+
+/* Status Indicators */
+.status-indicator {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.status-indicator.success {
+  @apply bg-green-100 text-green-800;
+}
+
+.status-indicator.warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.status-indicator.error {
+  @apply bg-red-100 text-red-800;
+}
+
+.status-indicator.info {
+  @apply bg-blue-100 text-blue-800;
+}
+
+/* Badges */
+.badge {
+  @apply inline-flex items-center px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-primary {
+  @apply bg-primary/10 text-primary;
+}
+
+.badge-secondary {
+  @apply bg-secondary text-secondary-foreground;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-error {
+  @apply bg-red-100 text-red-800;
+}
+
+/* Progress Bars */
+.progress {
+  @apply w-full bg-gray-200 rounded-full overflow-hidden;
+}
+
+.progress-bar {
+  @apply h-full bg-primary transition-all duration-300;
+}
+
+.progress-bar.success {
+  @apply bg-green-500;
+}
+
+.progress-bar.warning {
+  @apply bg-yellow-500;
+}
+
+.progress-bar.error {
+  @apply bg-red-500;
+}
+
+/* Tooltips */
+.tooltip {
+  @apply relative inline-block;
+}
+
+.tooltip-text {
+  @apply invisible absolute z-10 py-1 px-2 text-xs text-white bg-gray-900 rounded-lg opacity-0 transition-opacity duration-300;
+}
+
+.tooltip:hover .tooltip-text {
+  @apply visible opacity-100;
+}
+
+.tooltip.top .tooltip-text {
+  @apply bottom-full left-1/2 transform -translate-x-1/2 mb-2;
+}
+
+.tooltip.bottom .tooltip-text {
+  @apply top-full left-1/2 transform -translate-x-1/2 mt-2;
+}
+
+.tooltip.left .tooltip-text {
+  @apply right-full top-1/2 transform -translate-y-1/2 mr-2;
+}
+
+.tooltip.right .tooltip-text {
+  @apply left-full top-1/2 transform -translate-y-1/2 ml-2;
+}
+
+/* Print Styles */
+@media print {
+  .no-print {
+    @apply hidden;
+  }
+
+  .print-break-before {
+    @apply break-before-page;
+  }
+
+  .print-break-after {
+    @apply break-after-page;
+  }
+
+  .print-break-inside-avoid {
+    @apply break-inside-avoid;
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "build": {
+      "mode": "primary",
+      "description": "Main development agent for building features",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+    "plan": {
+      "mode": "primary", 
+      "description": "Planning agent for analysis without making changes",
+      "model": "anthropic/claude-haiku-4-20250514",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    },
+    "code-reviewer": {
+      "mode": "subagent",
+      "description": "Reviews code for best practices and potential issues",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "tools": {
+        "write": false,
+        "edit": false
+      }
+    },
+    "security-auditor": {
+      "mode": "subagent", 
+      "description": "Performs security audits and identifies vulnerabilities",
+      "model": "anthropic/claude-sonnet-4-20250514",
+      "tools": {
+        "write": false,
+        "edit": false
+      }
+    },
+    "docs-writer": {
+      "mode": "subagent",
+      "description": "Writes and maintains project documentation", 
+      "model": "anthropic/claude-haiku-4-20250514",
+      "tools": {
+        "bash": false
+      }
+    }
+  }
+}

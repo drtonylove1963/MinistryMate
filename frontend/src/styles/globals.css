@@ -1,0 +1,283 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* CSS Variables for theming */
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 84% 4.9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --radius: 0.5rem;
+
+  /* Church brand colors (will be overridden by tenant) */
+  --church-primary: #2563eb;
+  --church-primary-light: #60a5fa;
+  --church-primary-dark: #1d4ed8;
+  --church-secondary: #7c3aed;
+  --church-secondary-light: #a78bfa;
+  --church-secondary-dark: #6d28d9;
+  --church-accent: #06b6d4;
+  --church-accent-light: #22d3ee;
+  --church-accent-dark: #0891b2;
+  --church-font-family: 'Inter, sans-serif';
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 84% 4.9%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 94.1%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+
+/* Custom utility classes */
+.text-primary {
+  color: hsl(var(--primary));
+}
+
+.text-primary-foreground {
+  color: hsl(var(--primary-foreground));
+}
+
+.bg-primary {
+  background-color: hsl(var(--primary));
+}
+
+.bg-primary/10 {
+  background-color: hsl(var(--primary) / 0.1);
+}
+
+.border-primary {
+  border-color: hsl(var(--primary));
+}
+
+.focus\:ring-primary:focus {
+  --tw-ring-color: hsl(var(--primary));
+}
+
+.hover\:bg-primary\/90:hover {
+  background-color: hsl(var(--primary) / 0.9);
+}
+
+.hover\:text-primary\/80:hover {
+  color: hsl(var(--primary) / 0.8);
+}
+
+/* Church brand utilities */
+.bg-church-primary {
+  background-color: var(--church-primary);
+}
+
+.bg-church-secondary {
+  background-color: var(--church-secondary);
+}
+
+.bg-church-accent {
+  background-color: var(--church-accent);
+}
+
+.text-church-primary {
+  color: var(--church-primary);
+}
+
+.text-church-secondary {
+  color: var(--church-secondary);
+}
+
+.text-church-accent {
+  color: var(--church-accent);
+}
+
+.border-church-primary {
+  border-color: var(--church-primary);
+}
+
+/* Enhanced church brand utilities */
+.bg-church-primary-light {
+  background-color: var(--church-primary-light);
+}
+
+.bg-church-primary-dark {
+  background-color: var(--church-primary-dark);
+}
+
+.bg-church-secondary-light {
+  background-color: var(--church-secondary-light);
+}
+
+.bg-church-secondary-dark {
+  background-color: var(--church-secondary-dark);
+}
+
+.bg-church-accent-light {
+  background-color: var(--church-accent-light);
+}
+
+.bg-church-accent-dark {
+  background-color: var(--church-accent-dark);
+}
+
+.text-church-primary-light {
+  color: var(--church-primary-light);
+}
+
+.text-church-primary-dark {
+  color: var(--church-primary-dark);
+}
+
+.text-church-secondary-light {
+  color: var(--church-secondary-light);
+}
+
+.text-church-secondary-dark {
+  color: var(--church-secondary-dark);
+}
+
+.text-church-accent-light {
+  color: var(--church-accent-light);
+}
+
+.text-church-accent-dark {
+  color: var(--church-accent-dark);
+}
+
+.border-church-secondary {
+  border-color: var(--church-secondary);
+}
+
+.border-church-accent {
+  border-color: var(--church-accent);
+}
+
+/* Ring and focus utilities for church colors */
+.focus\:ring-church-primary:focus {
+  --tw-ring-color: var(--church-primary);
+}
+
+.focus\:ring-church-secondary:focus {
+  --tw-ring-color: var(--church-secondary);
+}
+
+.focus\:ring-church-accent:focus {
+  --tw-ring-color: var(--church-accent);
+}
+
+/* Hover utilities */
+.hover\:bg-church-primary-light:hover {
+  background-color: var(--church-primary-light);
+}
+
+.hover\:bg-church-secondary-light:hover {
+  background-color: var(--church-secondary-light);
+}
+
+.hover\:bg-church-accent-light:hover {
+  background-color: var(--church-accent-light);
+}
+
+.hover\:text-church-primary:hover {
+  color: var(--church-primary);
+}
+
+.hover\:text-church-secondary:hover {
+  color: var(--church-secondary);
+}
+
+.hover\:text-church-accent:hover {
+  color: var(--church-accent);
+}
+
+/* Church font family utility */
+.font-church {
+  font-family: var(--church-font-family);
+}
+
+/* Loading spinner animation */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Focus visible styles */
+.focus-visible\:outline-none:focus-visible {
+  outline: none;
+}
+
+.focus-visible\:ring-2:focus-visible {
+  box-shadow: 0 0 0 2px hsl(var(--ring));
+}
+
+.focus-visible\:ring-offset-2:focus-visible {
+  box-shadow: 0 0 0 2px hsl(var(--ring)) 0 0 0 1px hsl(var(--background));
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,378 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=ministrymate
+      - POSTGRES_USER=ministrymate
+      - POSTGRES_PASSWORD=ministrymate123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ministrymate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis Cache
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Database Migration Service
+  db-migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+    entrypoint: ["/bin/bash", "-lc"]
+    command: "bash /scripts/wait-for-db.sh && python -m alembic upgrade head && echo 'Database migrations completed'"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./scripts:/scripts
+    
+  # FastAPI Application
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+      - SKIP_MIGRATIONS=true
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health/db"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Nginx (Optional - for production)
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/nginx.conf.template:ro
+      - ./scripts/nginx-entrypoint.sh:/docker-entrypoint.d/99-envsubst.sh:ro
+      - ./ssl:/etc/nginx/ssl
+      - uploads:/app/uploads
+    environment:
+      - DOMAIN_NAME=localhost
+      - ALT_DOMAINS=
+    depends_on:
+      - api
+    profiles:
+      - edge
+
+  # Celery Worker - Donations Queue
+  celery-worker-donations:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+      - CELERY_WORKER_NAME=donations
+      - CELERY_QUEUE=donations
+    command: celery -A app.tasks.celery:celery_app worker -l info -Q donations -n donations@%h
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.tasks.celery:celery_app", "inspect", "ping"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - edge
+
+  # Celery Worker - Notifications Queue
+  celery-worker-notifications:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+      - CELERY_WORKER_NAME=notifications
+      - CELERY_QUEUE=notifications
+    command: celery -A app.tasks.celery:celery_app worker -l info -Q notifications -n notifications@%h
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.tasks.celery:celery_app", "inspect", "ping"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - edge
+
+  # Celery Worker - Reports Queue
+  celery-worker-reports:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+      - CELERY_WORKER_NAME=reports
+      - CELERY_QUEUE=reports
+    command: celery -A app.tasks.celery:celery_app worker -l info -Q reports -n reports@%h
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.tasks.celery:celery_app", "inspect", "ping"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - edge
+
+  # Celery Worker - Maintenance Queue
+  celery-worker-maintenance:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+      - CELERY_WORKER_NAME=maintenance
+      - CELERY_QUEUE=maintenance
+    command: celery -A app.tasks.celery:celery_app worker -l info -Q maintenance -n maintenance@%h
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.tasks.celery:celery_app", "inspect", "ping"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - edge
+
+  # Celery Worker - Payments Queue
+  celery-worker-payments:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+      - CELERY_WORKER_NAME=payments
+      - CELERY_QUEUE=payments
+    command: celery -A app.tasks.celery:celery_app worker -l info -Q payments -n payments@%h
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.tasks.celery:celery_app", "inspect", "ping"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - edge
+
+  # Celery Beat Scheduler
+  celery-beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=ministrymate
+      - DB_PASSWORD=ministrymate123
+      - DB_NAME=ministrymate
+    command: celery -A app.tasks.celery:celery_app beat -l info
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      db-migrate:
+        condition: service_completed_successfully
+    volumes:
+      - ./app:/app/app
+      - ./scripts:/scripts
+    healthcheck:
+      test: ["CMD", "celery", "-A", "app.tasks.celery:celery_app", "inspect", "scheduled"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    profiles:
+      - edge
+
+  # Frontend Development Service
+  frontend-dev:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      target: development
+    env_file:
+      - ../frontend/.env
+    environment:
+      - VITE_API_BASE_URL=http://api:8000
+      - VITE_APP_URL=http://localhost:3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ../frontend:/app
+      - /app/node_modules
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000 > /dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    profiles:
+      - dev
+
+  # Frontend Production Service
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      target: production
+    env_file:
+      - ../frontend/.env.production
+    environment:
+      - VITE_API_BASE_URL=http://api:8000
+      - VITE_APP_URL=http://localhost:80
+    ports:
+      - "80:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:80 > /dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    profiles:
+      - production
+
+volumes:
+  postgres_data:
+  redis_data:
+  uploads:
+
+networks:
+  default:
+    name: ministrymate_network
