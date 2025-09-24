@@ -34,6 +34,13 @@ A comprehensive church management system built with modern web technologies. Min
 - **GDPR Compliance**: Data privacy and protection features
 - **Regular Backups**: Automated data backup and recovery
 
+### 🤖 AI-Powered Development Assistant
+- **Claude Code Integration**: Built-in AI assistant for accelerated development
+- **Specialized Agents**: 120+ expert agents for architecture, development, testing, and deployment
+- **Intelligent Workflows**: Automated development workflows including TDD, feature development, and deployment
+- **Smart Tools**: 60+ development tools for code analysis, optimization, and automation
+- **Continuous Improvement**: AI-driven code reviews, testing, and performance optimization
+
 ## 🛠️ Technology Stack
 
 ### Backend
@@ -273,8 +280,85 @@ docker-compose logs -f
 - **User Analytics**: Usage statistics and reporting
 - **Database Monitoring**: Query performance and connection pooling
 
+## 🤖 AI-Powered Development Tools
+
+### Specialized Agents (120+)
+MinistryMate includes 120+ specialized AI agents for every development task:
+
+- **Architecture Experts**: backend-architect, api-architect, cloud-architect, kubernetes-architect
+- **Backend Developers**: django-developer, fastapi-pro, python-pro, nodejs-developer
+- **Frontend Specialists**: react-specialist, vue-expert, angular-architect, flutter-expert
+- **Database Experts**: postgres-pro, database-admin, sql-pro, database-optimizer
+- **DevOps Engineers**: devops-engineer, kubernetes-specialist, terraform-specialist
+- **Testing Experts**: test-automator, qa-expert, performance-engineer
+- **Security Specialists**: security-engineer, penetration-tester, compliance-auditor
+- **AI/ML Engineers**: ai-engineer, ml-engineer, llm-architect, nlp-engineer
+
+### Intelligent Workflows (15+)
+Automated development workflows for complex tasks:
+
+- **Feature Development**: End-to-end feature implementation with specialized agents
+- **TDD Cycle**: Test-driven development with red-green-refactor methodology
+- **Full Review**: Comprehensive code review and quality assessment
+- **Performance Optimization**: System performance analysis and optimization
+- **Security Hardening**: Security audit and vulnerability assessment
+- **Deployment**: Automated deployment and CI/CD pipeline setup
+- **Legacy Modernization**: Modernize legacy codebases
+- **Multi-Platform**: Cross-platform development workflows
+
+### Smart Tools (60+)
+Development tools for code analysis and automation:
+
+- **Code Analysis**: code-explain, code-migrate, tech-debt, code-reviewer
+- **Testing Tools**: test-harness, tdd-green, tdd-red, tdd-refactor
+- **Performance**: cost-optimize, performance-optimizer, slo-implement
+- **Security**: security-scan, penetration-tester, compliance-check
+- **DevOps**: docker-optimize, k8s-manifest, deploy-checklist
+- **Documentation**: doc-generate, api-scaffold, reference-builder
+- **AI Integration**: ai-assistant, ai-review, langchain-agent, prompt-optimize
+
+### Usage Examples
+
+**Feature Development:**
+```bash
+# Use AI assistant to develop a new feature
+/feature-development "Implement member attendance tracking with mobile app integration"
+```
+
+**Code Review:**
+```bash
+# AI-powered code review
+/code-reviewer "Review recent changes to donation processing API"
+```
+
+**Performance Optimization:**
+```bash
+# Optimize database performance
+/performance-optimizer "Analyze and optimize member database queries"
+```
+
+**TDD Development:**
+```bash
+# Test-driven development workflow
+/tdd-cycle "Implement member profile update feature using TDD"
+```
+
+**Security Audit:**
+```bash
+# Comprehensive security assessment
+/security-hardening "Audit authentication system for vulnerabilities"
+```
+
 ## 🤝 Contributing
 
+### AI-Assisted Development
+1. **Use AI Agents**: Leverage specialized agents for your development tasks
+2. **Follow Workflows**: Use intelligent workflows for complex features
+3. **Automated Testing**: Let AI agents generate comprehensive test suites
+4. **Code Review**: Use AI reviewers for code quality assessment
+5. **Documentation**: Generate documentation with AI tools
+
+### Traditional Development
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes
